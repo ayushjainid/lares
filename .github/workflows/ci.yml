@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Same scan the local pre-commit / pre-push hooks run: secrets, personal data and
+      # real-data files anywhere in the tree fail the build.
+      - name: Sensitive-data guard
+        run: python3 scripts/guard_sensitive.py --all
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.13"
+          enable-cache: true
+
+      - name: Install
+        run: uv sync --locked  # fail if uv.lock doesn't match pyproject.toml
+
+      - name: Lint (incl. bandit security rules)
+        run: uv run ruff check src tests scripts
+
+      - name: Tests (synthetic fixtures only; network blocked; end-to-end included)
+        env:
+          LARES_SECRET_BACKEND: env
+        run: uv run pytest -q --cov --cov-report=term --cov-fail-under=80
+
+  # Known vulnerabilities in the locked dependencies (PyPI advisory data), and risky patterns in
+  # these workflow files. Separate job, so a new advisory shows up on its own and never hides a
+  # test failure.
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.13"
+
+      - name: Dependency vulnerabilities (pip-audit)
+        run: |
+          uv export --locked --no-emit-project --format requirements-txt > "$RUNNER_TEMP/requirements.txt"
+          uvx pip-audit==2.10.1 --disable-pip --require-hashes -r "$RUNNER_TEMP/requirements.txt"
+
+      - name: Workflow security (zizmor)
+        run: uvx zizmor==1.33.1 --offline .github/workflows

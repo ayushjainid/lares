@@ -1,0 +1,26 @@
+# Minimal personal CRM. Use aliases you'd be comfortable with the people seeing.
+# relation: family | friend | colleague | date. cadence_days: how often you'd like to be in touch.
+[[person]]
+alias = "Mom"
+relation = "family"
+cadence_days = 7
+birthday = "12-20"
+[[person]]
+alias = "Sam"
+relation = "friend"
+cadence_days = 14
+[[person]]
+alias = "Priya"
+relation = "friend"
+cadence_days = 21
+birthday = "03-02"
+[[person]]
+alias = "Jordan"
+relation = "colleague"
+cadence_days = 30
+[[person]]
+alias = "Date A"
+relation = "date"
+[[person]]
+alias = "Date B"
+relation = "date"

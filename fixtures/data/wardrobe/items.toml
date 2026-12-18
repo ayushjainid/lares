@@ -1,0 +1,200 @@
+# One [[item]] per piece of clothing. warmth 1 (very light) .. 5 (very warm);
+# formality 1 (athletic) .. 5 (formal). weight_g is optional but enables bag-weight checks.
+[[item]]
+name = "White oxford shirt"
+category = "top"
+warmth = 2
+formality = 4
+colors = ["white"]
+weight_g = 230
+[[item]]
+name = "Light blue oxford shirt"
+category = "top"
+warmth = 2
+formality = 4
+colors = ["light blue"]
+weight_g = 230
+[[item]]
+name = "Black merino tee"
+category = "top"
+warmth = 2
+formality = 2
+colors = ["black"]
+weight_g = 150
+tags = ["travel", "odour-resistant"]
+[[item]]
+name = "Grey merino tee"
+category = "top"
+warmth = 2
+formality = 2
+colors = ["grey"]
+weight_g = 150
+tags = ["travel"]
+[[item]]
+name = "White cotton tee"
+category = "top"
+warmth = 1
+formality = 1
+colors = ["white"]
+weight_g = 180
+[[item]]
+name = "Navy polo"
+category = "top"
+warmth = 2
+formality = 3
+colors = ["navy"]
+weight_g = 220
+[[item]]
+name = "Linen shirt, sand"
+category = "top"
+warmth = 1
+formality = 3
+colors = ["beige"]
+weight_g = 200
+tags = ["hot-weather"]
+[[item]]
+name = "Orange graphic tee"
+category = "top"
+warmth = 1
+formality = 1
+colors = ["orange"]
+weight_g = 190
+[[item]]
+name = "Flannel shirt, red check"
+category = "top"
+warmth = 3
+formality = 2
+colors = ["red"]
+weight_g = 380
+packable = false
+[[item]]
+name = "Dark denim jeans"
+category = "bottom"
+warmth = 3
+formality = 3
+colors = ["denim"]
+weight_g = 700
+[[item]]
+name = "Charcoal chinos"
+category = "bottom"
+warmth = 2
+formality = 4
+colors = ["charcoal"]
+weight_g = 450
+tags = ["travel"]
+[[item]]
+name = "Navy travel trousers"
+category = "bottom"
+warmth = 2
+formality = 4
+colors = ["navy"]
+weight_g = 380
+tags = ["travel", "wrinkle-free"]
+[[item]]
+name = "Khaki shorts"
+category = "bottom"
+warmth = 1
+formality = 2
+colors = ["beige"]
+weight_g = 250
+[[item]]
+name = "Grey crew sweater"
+category = "mid"
+warmth = 4
+formality = 3
+colors = ["grey"]
+weight_g = 420
+[[item]]
+name = "Navy quarter-zip fleece"
+category = "mid"
+warmth = 3
+formality = 2
+colors = ["navy"]
+weight_g = 330
+[[item]]
+name = "Packable rain shell"
+category = "outer"
+warmth = 1
+formality = 2
+colors = ["olive"]
+waterproof = true
+weight_g = 250
+tags = ["travel"]
+[[item]]
+name = "Down jacket"
+category = "outer"
+warmth = 5
+formality = 2
+colors = ["black"]
+weight_g = 650
+[[item]]
+name = "Navy blazer"
+category = "outer"
+warmth = 2
+formality = 5
+colors = ["navy"]
+weight_g = 900
+packable = false
+[[item]]
+name = "White leather sneakers"
+category = "shoes"
+formality = 3
+colors = ["white"]
+weight_g = 900
+[[item]]
+name = "Brown leather loafers"
+category = "shoes"
+formality = 4
+colors = ["brown"]
+weight_g = 800
+tags = ["formal"]
+[[item]]
+name = "Trail runners"
+category = "shoes"
+formality = 1
+colors = ["grey"]
+weight_g = 650
+tags = ["hike", "gym"]
+[[item]]
+name = "Slide sandals"
+category = "shoes"
+formality = 1
+colors = ["black"]
+weight_g = 300
+tags = ["sandals"]
+[[item]]
+name = "Boxer briefs"
+category = "underwear"
+colors = ["black"]
+weight_g = 70
+[[item]]
+name = "Boxer briefs"
+category = "underwear"
+colors = ["grey"]
+weight_g = 70
+[[item]]
+name = "Merino socks"
+category = "socks"
+colors = ["grey"]
+weight_g = 60
+[[item]]
+name = "Cotton socks"
+category = "socks"
+colors = ["white"]
+weight_g = 50
+[[item]]
+name = "Sleep shorts and tee"
+category = "sleep"
+colors = ["grey"]
+weight_g = 250
+[[item]]
+name = "Swim trunks, navy"
+category = "swim"
+colors = ["navy"]
+weight_g = 150
+[[item]]
+name = "Running shorts and tech tee"
+category = "active"
+formality = 1
+colors = ["black"]
+weight_g = 220

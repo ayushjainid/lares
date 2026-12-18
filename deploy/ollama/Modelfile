@@ -1,0 +1,12 @@
+# Lares model: Qwen 3.5 9B with the context window capped at 16K tokens, so the model
+# plus its cache fit comfortably in 16 GB of RAM. The cap is stored in the model itself,
+# so it survives reboots (unlike `launchctl setenv`). Lares chat also sends num_ctx and
+# keep_alive with every request ([chat] num_ctx, keep_alive).
+#
+# On Apple chips, use an MLX build of the base model (quantization nvfp4, shown by
+# `ollama show qwen3.5:9b`): Ollama then runs it on its faster MLX engine. `ollama ps`
+# shows RUNNER mlx, and `lares status` warns if it isn't.
+#   ollama create lares-qwen -f deploy/ollama/Modelfile
+FROM qwen3.5:9b
+PARAMETER num_ctx 16384
+PARAMETER temperature 0.3

@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="t d">
+  <title id="t">Lares</title>
+  <desc id="d">A small Roman household shrine with a flickering flame. Your ledger, health, vault, journal and memory circle it inside a boundary labelled "your Mac". A request heading for a cloud model stops at the boundary and is turned back.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a130d"/>
+      <stop offset="1" stop-color="#2b1c11"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffb347" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#ff8a2a" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flameOuter" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff6a1a"/>
+      <stop offset="0.6" stop-color="#ffa63d"/>
+      <stop offset="1" stop-color="#ffd27a"/>
+    </linearGradient>
+    <linearGradient id="flameInner" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#fff1c9"/>
+      <stop offset="1" stop-color="#ffd27a"/>
+    </linearGradient>
+    <style>
+      .serif { font-family: ui-serif, "Iowan Old Style", Georgia, "Times New Roman", serif; }
+      .sans  { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .mono  { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+      .glow  { transform-box: fill-box; transform-origin: center; animation: breathe 3.2s ease-in-out infinite; }
+      .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker 1.7s ease-in-out infinite; }
+      .core  { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker 1.1s ease-in-out infinite reverse; }
+      .orbit { transform-origin: 700px 205px; animation: spin 48s linear infinite; }
+      .chip  { transform-box: fill-box; transform-origin: center; animation: spin 48s linear infinite reverse; }
+      .fence { animation: dash 14s linear infinite; }
+      .packet { animation: leave 6s ease-in-out infinite; }
+      .stop  { opacity: 0; transform-box: fill-box; transform-origin: center; animation: stop 6s ease-in-out infinite; }
+      .tag   { opacity: 0; animation: tag 6s ease-in-out infinite; }
+      .cloud { animation: drift 9s ease-in-out infinite; }
+
+      @keyframes breathe { 0%,100% { transform: scale(1); opacity: .85 } 50% { transform: scale(1.12); opacity: 1 } }
+      @keyframes flicker {
+        0%,100% { transform: scale(1,1) skewX(0deg) }
+        25% { transform: scale(.94,1.06) skewX(2deg) }
+        50% { transform: scale(1.04,.95) skewX(-2deg) }
+        75% { transform: scale(.97,1.04) skewX(1deg) }
+      }
+      @keyframes spin { to { transform: rotate(360deg) } }
+      @keyframes dash { to { stroke-dashoffset: -120 } }
+      @keyframes leave {
+        0%, 8%  { transform: translate(0,0); opacity: 0 }
+        14%     { opacity: 1 }
+        42%     { transform: translate(98px,-60px); opacity: 1 }
+        50%     { transform: translate(90px,-55px); opacity: 1 }
+        70%     { transform: translate(20px,-12px); opacity: .9 }
+        80%,100%{ transform: translate(0,0); opacity: 0 }
+      }
+      @keyframes stop { 0%,40% { opacity: 0; transform: scale(.4) } 46% { opacity: 1; transform: scale(1.15) } 52%,66% { opacity: 1; transform: scale(1) } 74%,100% { opacity: 0; transform: scale(1) } }
+      @keyframes tag  { 0%,42% { opacity: 0 } 48%,68% { opacity: 1 } 76%,100% { opacity: 0 } }
+      @keyframes drift { 0%,100% { transform: translate(0,0) } 50% { transform: translate(-6px,3px) } }
+
+      @media (prefers-reduced-motion: reduce) {
+        .glow, .flame, .core, .orbit, .chip, .fence, .cloud { animation: none }
+        .packet { animation: none; opacity: 0 }
+        .stop, .tag { animation: none; opacity: 1 }
+      }
+    </style>
+  </defs>
+
+  <rect width="960" height="400" rx="22" fill="url(#bg)"/>
+
+  <!-- wordmark -->
+  <g class="serif" fill="#f6e7cc">
+    <text x="64" y="150" font-size="84" letter-spacing="2">Lares</text>
+  </g>
+  <g class="sans">
+    <text x="68" y="196" font-size="22" fill="#e9c48f">Household gods for your data.</text>
+    <text x="68" y="236" font-size="15.5" fill="#cbb79a">A private AI for your money, health, documents,</text>
+    <text x="68" y="258" font-size="15.5" fill="#cbb79a">journal and memory. It runs on your own Mac,</text>
+    <text x="68" y="280" font-size="15.5" fill="#cbb79a">and nothing leaves the house unless you say so.</text>
+  </g>
+  <g class="mono" font-size="12.5" fill="#9c876b">
+    <text x="68" y="336">local LLM  ·  read-only MCP tools  ·  one-time-code approvals</text>
+  </g>
+
+  <!-- the boundary: your Mac -->
+  <circle class="fence" cx="700" cy="205" r="150" fill="none" stroke="#e9c48f" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="6 9"/>
+  <text class="mono" x="700" y="378" font-size="11.5" fill="#cfa96f" text-anchor="middle" letter-spacing="3">YOUR MAC</text>
+
+  <!-- hearth glow -->
+  <circle class="glow" cx="700" cy="215" r="70" fill="url(#glow)"/>
+
+  <!-- lararium: a little temple shrine -->
+  <g fill="none" stroke="#f0d6aa" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M652 172 L700 142 L748 172 Z" fill="#2b1c11"/>
+    <line x1="648" y1="178" x2="752" y2="178"/>
+    <rect x="660" y="182" width="10" height="66" rx="1.5"/>
+    <rect x="730" y="182" width="10" height="66" rx="1.5"/>
+    <rect x="644" y="250" width="112" height="9" rx="2"/>
+    <rect x="636" y="261" width="128" height="7" rx="2"/>
+  </g>
+  <circle cx="700" cy="161" r="3" fill="#f0d6aa"/>
+
+  <!-- flame -->
+  <path class="flame" d="M700 246 C682 246 676 232 682 219 C686 210 694 206 693 194 C704 202 716 214 717 228 C718 240 712 246 700 246 Z" fill="url(#flameOuter)"/>
+  <path class="core" d="M700 246 C692 246 689 239 692 232 C694 227 699 225 699 218 C705 223 709 229 709 235 C709 242 705 246 700 246 Z" fill="url(#flameInner)"/>
+
+  <!-- what the Lares guard, circling the hearth -->
+  <g class="orbit sans" font-size="12.5" font-weight="600">
+    <g class="chip"><rect x="778" y="192" width="80" height="26" rx="13" fill="#3a2716" stroke="#e9c48f" stroke-opacity=".55"/><text x="818" y="209.5" text-anchor="middle" fill="#f6e7cc">ledger</text></g>
+    <g class="chip"><rect x="696" y="303" width="80" height="26" rx="13" fill="#3a2716" stroke="#e9c48f" stroke-opacity=".55"/><text x="736" y="320.5" text-anchor="middle" fill="#f6e7cc">health</text></g>
+    <g class="chip"><rect x="565" y="262" width="80" height="26" rx="13" fill="#3a2716" stroke="#e9c48f" stroke-opacity=".55"/><text x="605" y="279.5" text-anchor="middle" fill="#f6e7cc">vault</text></g>
+    <g class="chip"><rect x="565" y="122" width="80" height="26" rx="13" fill="#3a2716" stroke="#e9c48f" stroke-opacity=".55"/><text x="605" y="139.5" text-anchor="middle" fill="#f6e7cc">journal</text></g>
+    <g class="chip"><rect x="696" y="81" width="80" height="26" rx="13" fill="#3a2716" stroke="#e9c48f" stroke-opacity=".55"/><text x="736" y="98.5" text-anchor="middle" fill="#f6e7cc">memory</text></g>
+  </g>
+
+  <!-- the cloud outside -->
+  <g class="cloud">
+    <path d="M872 82 C872 70 882 62 894 64 C899 55 912 52 921 58 C930 55 942 62 941 73 C950 75 954 84 949 91 L874 91 C867 90 866 84 872 82 Z" fill="none" stroke="#8d7a62" stroke-width="1.8"/>
+    <text class="mono" x="908" y="110" font-size="10.5" fill="#8d7a62" text-anchor="middle">cloud LLM</text>
+  </g>
+
+  <!-- a request tries to leave, and is turned back at the fence -->
+  <circle class="packet" cx="728" cy="188" r="5" fill="#ffd27a"/>
+  <g class="stop">
+    <circle cx="827" cy="127" r="11" fill="#1a130d" stroke="#ff8a5c" stroke-width="2"/>
+    <path d="M822 122 L832 132 M832 122 L822 132" stroke="#ff8a5c" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  <text class="tag mono" x="878" y="154" text-anchor="middle" font-size="11" fill="#ff9f7a">no code, no exit</text>
+</svg>

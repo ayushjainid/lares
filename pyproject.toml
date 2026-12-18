@@ -1,0 +1,87 @@
+[project]
+name = "lares"
+version = "0.1.0"
+description = "Household gods for your data: a private, local-LLM life layer for money, health, documents, mail, journal and memory."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "beancount>=3.2",
+    "beanquery>=0.2",
+    "fava>=1.30",
+    "mcp>=1.20",
+    "httpx>=0.28",
+    "starlette>=0.46",
+    "uvicorn>=0.34",
+    "python-multipart>=0.0.20",
+    "keyring>=25",
+    "pyotp>=2.9",
+    "pyrage>=1.4.0",
+    "pypdf>=7.3.1",
+    "anthropic>=2.20.0",
+    "sqlcipher3>=0.6",
+    "webauthn>=3.0",
+    "pyobjc-framework-eventkit>=11 ; sys_platform == 'darwin'",
+    "pyobjc-framework-vision>=11 ; sys_platform == 'darwin'",
+    "pyobjc-framework-quartz>=11 ; sys_platform == 'darwin'",
+    "pynacl>=1.5",
+    "numpy>=2.0",
+]
+
+[project.scripts]
+lares = "lares.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.7",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lares"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "e2e: starts real Lares processes on loopback ports",
+    "macos: needs macOS frameworks (Vision, EventKit); skipped elsewhere",
+    "network: allowed to open non-loopback sockets (none today)",
+]
+addopts = "-p no:cacheprovider"
+
+[tool.coverage.run]
+source = ["lares"]
+omit = ["*/lares/dev/fake_*.py"]
+
+[tool.coverage.report]
+skip_covered = true
+show_missing = false
+
+[tool.ruff]
+line-length = 130
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/W/F: errors; B: bugbear; S: bandit security checks; I: import order; UP: modern syntax.
+select = ["E", "F", "W", "B", "S", "I", "UP"]
+ignore = [
+    "S603",  # subprocess with an argument list (never shell=True; S602 stays on)
+    "B008",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S311", "S607", "S108", "S608", "E501", "E731"]
+"src/lares/dev/**" = ["S311", "S105", "E501"]
+# HTML/CSS templates and long user-facing strings
+"src/lares/broker/approval_app.py" = ["E501"]
+"src/lares/ops/bootstrap.py" = ["E501"]
+"scripts/**" = ["E501"]
+
+[tool.uv]
+# Supply-chain cooldown: never resolve a package version published in the last 3 days, so a
+# hijacked release is usually caught and pulled before it can reach this project.
+exclude-newer = "P3D"

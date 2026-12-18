@@ -1,0 +1,9 @@
+# Lares fast model: Qwen 3.5 4B (about 3.3 GB), same family and tool format as the 9B, for
+# short lookups when chat is on "auto" ([chat] fast_model = "lares-qwen-fast"). On its
+# model card it scores close to the 9B on multi-step tool use (TAU2), lower on single
+# function calls (BFCL): run `lares dev golden` on both before relying on it.
+#   ollama pull qwen3.5:4b
+#   ollama create lares-qwen-fast -f deploy/ollama/Modelfile.fast
+FROM qwen3.5:4b
+PARAMETER num_ctx 16384
+PARAMETER temperature 0.3

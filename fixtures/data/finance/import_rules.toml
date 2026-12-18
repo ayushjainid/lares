@@ -1,0 +1,69 @@
+[profiles.checking]
+account = "Assets:Bank:Checking"
+date_column = "Date"
+date_format = "%m/%d/%Y"
+description_column = "Description"
+amount_column = "Amount"
+
+[profiles.credit_card]
+account = "Liabilities:CreditCard"
+date_column = "Transaction Date"
+date_format = "%Y-%m-%d"
+description_column = "Description"
+debit_column = "Debit"
+credit_column = "Credit"
+
+[defaults]
+expense = "Expenses:Uncategorized"
+income = "Income:Uncategorized"
+
+# First match wins. `skip = true` drops the row (e.g. the card side of a card payment,
+# which is already recorded from the checking export).
+[[rules]]
+pattern = "PAYMENT THANK YOU"
+skip = true
+[[rules]]
+pattern = "PAYROLL"
+account = "Income:Salary"
+[[rules]]
+pattern = "RENT "
+account = "Expenses:Home:Rent"
+[[rules]]
+pattern = "NORTHWIND ELECTRIC"
+account = "Expenses:Utilities:Electric"
+[[rules]]
+pattern = "TRANSFER TO SAVINGS EMERGENCY"
+account = "Assets:Bank:Savings:Emergency"
+[[rules]]
+pattern = "TRANSFER TO SAVINGS TRAVEL"
+account = "Assets:Bank:Savings:Travel"
+[[rules]]
+pattern = "TRANSFER TO BROKERAGE"
+account = "Assets:Brokerage:Cash"
+[[rules]]
+pattern = "CREDIT CARD PAYMENT"
+account = "Liabilities:CreditCard"
+[[rules]]
+pattern = "GROCERS|MARKET"
+account = "Expenses:Food:Groceries"
+[[rules]]
+pattern = "CAFE"
+account = "Expenses:Food:Coffee"
+[[rules]]
+pattern = "BISTRO|TACO"
+account = "Expenses:Food:Dining"
+[[rules]]
+pattern = "TRANSIT"
+account = "Expenses:Transport:Transit"
+[[rules]]
+pattern = "QUICKFUEL"
+account = "Expenses:Transport:Fuel"
+[[rules]]
+pattern = "PIXELSTREAM"
+account = "Expenses:Entertainment:Streaming"
+[[rules]]
+pattern = "GYM"
+account = "Expenses:Health:Gym"
+[[rules]]
+pattern = "BOOKS|ELECTRONICS"
+account = "Expenses:Shopping"

@@ -1,0 +1,17 @@
+# Synthetic medication history for development. In real use, list each medicine you take
+# with its start date and every dose change. Lares only reads this file.
+[[medication]]
+name = "Atorvastatin"
+class = "statin"            # statin | levothyroxine | glucose_lowering | other
+intensity = "moderate"      # statins: moderate (expect >=30% LDL drop) or high (>=50%)
+doses = [
+  { date = 2026-03-02, dose = "10 mg" },
+  { date = 2026-09-14, dose = "20 mg" },
+]
+
+[[medication]]
+name = "Vitamin D3"
+class = "other"
+target = "vitamin_d"
+recheck_weeks = 12
+doses = [{ date = 2026-12-01, dose = "2000 IU" }]

@@ -1,0 +1,6 @@
+[
+ {"name": "Everyday Cash Card", "account": "Liabilities:CreditCard", "base": 1.5, "cpp": 1.0, "fee": 0.0, "rules": []},
+ {"name": "Dining Rewards Card", "account": "", "base": 1.0, "cpp": 1.0, "fee": 95.0, "rules": [
+  {"categories": ["Expenses:Food:Dining", "Expenses:Food:Coffee"], "rate": 4.0, "cap": 0.0, "period": "year"},
+  {"categories": ["Expenses:Food:Groceries"], "rate": 3.0, "cap": 6000.0, "period": "year"}]}
+]

@@ -1,0 +1,22 @@
+# Synthetic care schedule for development. In real use, list the checkups your clinician suggested
+# and how often, and medicines you refill. Lares only reads this file.
+[[checkup]]
+name = "Dental cleaning"
+every_months = 6
+last = 2026-06-20
+match = ["dental"]
+
+[[checkup]]
+name = "Eye exam"
+every_months = 24
+last = 2024-11-02
+
+[[checkup]]
+name = "Annual physical"
+every_months = 12
+last = 2026-03-02
+
+[[refill]]
+name = "Atorvastatin"
+every_days = 30
+last = 2026-11-17

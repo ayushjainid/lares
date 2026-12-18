@@ -1,0 +1,5 @@
+[guitar]
+minutes_per_week = 150
+[guitar.bpm_targets]
+"G-C-D changes" = 100
+"Travis picking" = 80

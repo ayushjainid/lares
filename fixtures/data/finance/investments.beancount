@@ -1,0 +1,39 @@
+; Synthetic brokerage activity (fake).
+
+2026-06-01 price IDXF 230.56 USD
+2026-06-15 price IDXF 239.65 USD
+2026-06-15 * "Brokerage" "Monthly index purchase"
+  Assets:Brokerage:IDXF  2 IDXF {239.65 USD}
+  Assets:Brokerage:Cash  -479.30 USD
+
+2026-07-01 price IDXF 244.80 USD
+2026-07-15 price IDXF 239.66 USD
+2026-07-15 * "Brokerage" "Monthly index purchase"
+  Assets:Brokerage:IDXF  2 IDXF {239.66 USD}
+  Assets:Brokerage:Cash  -479.32 USD
+
+2026-08-01 price IDXF 246.80 USD
+2026-08-15 price IDXF 239.80 USD
+2026-08-15 * "Brokerage" "Monthly index purchase"
+  Assets:Brokerage:IDXF  2 IDXF {239.80 USD}
+  Assets:Brokerage:Cash  -479.60 USD
+
+2026-09-01 price IDXF 233.71 USD
+2026-09-15 price IDXF 233.11 USD
+2026-09-15 * "Brokerage" "Monthly index purchase"
+  Assets:Brokerage:IDXF  2 IDXF {233.11 USD}
+  Assets:Brokerage:Cash  -466.22 USD
+
+2026-10-01 price IDXF 235.47 USD
+2026-10-15 price IDXF 231.00 USD
+2026-10-15 * "Brokerage" "Monthly index purchase"
+  Assets:Brokerage:IDXF  2 IDXF {231.00 USD}
+  Assets:Brokerage:Cash  -462.00 USD
+
+2026-11-01 price IDXF 233.69 USD
+2026-11-15 price IDXF 233.22 USD
+2026-11-15 * "Brokerage" "Monthly index purchase"
+  Assets:Brokerage:IDXF  2 IDXF {233.22 USD}
+  Assets:Brokerage:Cash  -466.44 USD
+
+2026-12-01 price IDXF 233.49 USD

@@ -1,0 +1,18 @@
+# Food and style preferences. The model reads these to tailor suggestions.
+[food]
+diet = ["vegetarian"]          # schema.org RestrictedDiet terms, e.g. VegetarianDiet, GlutenFreeDiet
+allergies = ["peanuts"]
+dislikes = ["mushrooms"]
+loves = ["Thai", "Ethiopian", "dark chocolate"]
+caffeine_cutoff = "14:00"
+
+[style]
+palette = ["navy", "grey", "white", "olive"]
+avoid = ["loud prints"]
+fit = "slim, not skinny"
+notes = "Prefers merino for travel; hates ironing."
+
+[packing]
+default_bag = "carry_on"
+laundry_ok = true
+always_pack = ["Phone charger", "Passport or ID", "Toiletry kit", "Medications"]

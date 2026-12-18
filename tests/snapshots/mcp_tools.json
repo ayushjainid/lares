@@ -1,0 +1,509 @@
+{
+ "lares-documents": {
+  "bills_due": {
+   "open_world": false,
+   "params": [
+    "days"
+   ],
+   "read_only": true
+  },
+  "email_needs_me": {
+   "open_world": false,
+   "params": [],
+   "read_only": true
+  },
+  "expiring_documents": {
+   "open_world": false,
+   "params": [
+    "days"
+   ],
+   "read_only": true
+  },
+  "find_documents": {
+   "open_world": false,
+   "params": [
+    "person",
+    "query"
+   ],
+   "read_only": true
+  },
+  "list_documents": {
+   "open_world": false,
+   "params": [
+    "kind",
+    "person"
+   ],
+   "read_only": true
+  },
+  "read_document_text": {
+   "open_world": false,
+   "params": [
+    "doc_id",
+    "max_chars"
+   ],
+   "read_only": true
+  },
+  "read_paperless_document": {
+   "open_world": false,
+   "params": [
+    "doc_id",
+    "max_chars"
+   ],
+   "read_only": true
+  },
+  "recent_email": {
+   "open_world": false,
+   "params": [
+    "days",
+    "kind"
+   ],
+   "read_only": true
+  },
+  "recent_paperless_documents": {
+   "open_world": false,
+   "params": [
+    "days"
+   ],
+   "read_only": true
+  },
+  "request_document": {
+   "open_world": false,
+   "params": [
+    "doc_id",
+    "purpose"
+   ],
+   "read_only": false
+  },
+  "search_documents": {
+   "open_world": false,
+   "params": [
+    "query"
+   ],
+   "read_only": true
+  },
+  "search_email": {
+   "open_world": false,
+   "params": [
+    "limit",
+    "query"
+   ],
+   "read_only": true
+  },
+  "search_paperless": {
+   "open_world": false,
+   "params": [
+    "limit",
+    "query"
+   ],
+   "read_only": true
+  }
+ },
+ "lares-finance": {
+  "explain_net_worth_change": {
+   "open_world": false,
+   "params": [
+    "end",
+    "start"
+   ],
+   "read_only": true
+  },
+  "find_transactions": {
+   "open_world": false,
+   "params": [
+    "account",
+    "end",
+    "limit",
+    "max_amount",
+    "min_amount",
+    "payee_contains",
+    "start"
+   ],
+   "read_only": true
+  },
+  "get_anomalies": {
+   "open_world": false,
+   "params": [
+    "month"
+   ],
+   "read_only": true
+  },
+  "get_budget_status": {
+   "open_world": false,
+   "params": [
+    "month"
+   ],
+   "read_only": true
+  },
+  "get_card_rewards": {
+   "open_world": false,
+   "params": [
+    "merchant",
+    "year"
+   ],
+   "read_only": true
+  },
+  "get_debts": {
+   "open_world": false,
+   "params": [],
+   "read_only": true
+  },
+  "get_goal_progress": {
+   "open_world": false,
+   "params": [],
+   "read_only": true
+  },
+  "get_monthly_summary": {
+   "open_world": false,
+   "params": [
+    "month"
+   ],
+   "read_only": true
+  },
+  "get_net_worth": {
+   "open_world": false,
+   "params": [
+    "months"
+   ],
+   "read_only": true
+  },
+  "get_spending_by_category": {
+   "open_world": false,
+   "params": [
+    "depth",
+    "end",
+    "start"
+   ],
+   "read_only": true
+  },
+  "list_subscriptions": {
+   "open_world": false,
+   "params": [],
+   "read_only": true
+  }
+ },
+ "lares-gateway": {
+  "get_cloud_answer": {
+   "open_world": false,
+   "params": [
+    "request_id"
+   ],
+   "read_only": true
+  },
+  "list_cloud_requests": {
+   "open_world": false,
+   "params": [
+    "status"
+   ],
+   "read_only": true
+  },
+  "propose_cloud_request": {
+   "open_world": false,
+   "params": [
+    "purpose",
+    "question"
+   ],
+   "read_only": false
+  }
+ },
+ "lares-health": {
+  "get_care_schedule": {
+   "open_world": false,
+   "params": [],
+   "read_only": true
+  },
+  "get_exercise_progress": {
+   "open_world": false,
+   "params": [
+    "exercise"
+   ],
+   "read_only": true
+  },
+  "get_fitness_goals": {
+   "open_world": false,
+   "params": [],
+   "read_only": true
+  },
+  "get_lab_flags": {
+   "open_world": false,
+   "params": [],
+   "read_only": true
+  },
+  "get_lab_history": {
+   "open_world": false,
+   "params": [
+    "analyte"
+   ],
+   "read_only": true
+  },
+  "get_medication_efficacy": {
+   "open_world": false,
+   "params": [],
+   "read_only": true
+  },
+  "get_recovery": {
+   "open_world": false,
+   "params": [],
+   "read_only": true
+  },
+  "get_skin_hair_log": {
+   "open_world": false,
+   "params": [
+    "weeks"
+   ],
+   "read_only": true
+  },
+  "get_workout_summary": {
+   "open_world": false,
+   "params": [
+    "weeks"
+   ],
+   "read_only": true
+  },
+  "list_lab_tests": {
+   "open_world": false,
+   "params": [],
+   "read_only": true
+  }
+ },
+ "lares-lifestyle": {
+  "add_journal_entry": {
+   "open_world": false,
+   "params": [
+    "energy",
+    "mood",
+    "tags",
+    "text"
+   ],
+   "read_only": false
+  },
+  "check_food": {
+   "open_world": false,
+   "params": [
+    "items"
+   ],
+   "read_only": true
+  },
+  "get_calendar": {
+   "open_world": false,
+   "params": [
+    "days",
+    "start"
+   ],
+   "read_only": true
+  },
+  "get_journal_overview": {
+   "open_world": false,
+   "params": [
+    "days"
+   ],
+   "read_only": true
+  },
+  "get_mood_trend": {
+   "open_world": false,
+   "params": [],
+   "read_only": true
+  },
+  "get_practice_summary": {
+   "open_world": false,
+   "params": [
+    "hobby",
+    "weeks"
+   ],
+   "read_only": true
+  },
+  "get_preferences": {
+   "open_world": false,
+   "params": [
+    "section"
+   ],
+   "read_only": true
+  },
+  "get_relationships": {
+   "open_world": false,
+   "params": [],
+   "read_only": true
+  },
+  "get_upcoming_trips": {
+   "open_world": false,
+   "params": [
+    "days"
+   ],
+   "read_only": true
+  },
+  "get_weekly_patterns": {
+   "open_world": false,
+   "params": [
+    "weeks"
+   ],
+   "read_only": true
+  },
+  "get_wellbeing_status": {
+   "open_world": false,
+   "params": [],
+   "read_only": true
+  },
+  "list_wardrobe": {
+   "open_world": false,
+   "params": [
+    "category"
+   ],
+   "read_only": true
+  },
+  "log_interaction": {
+   "open_world": false,
+   "params": [
+    "day",
+    "energy",
+    "kind",
+    "person"
+   ],
+   "read_only": false
+  },
+  "plan_meals": {
+   "open_world": false,
+   "params": [
+    "cuisine",
+    "days"
+   ],
+   "read_only": true
+  },
+  "plan_packing": {
+   "open_world": true,
+   "params": [
+    "activities",
+    "bag",
+    "days",
+    "destination",
+    "end_date",
+    "level",
+    "start_date"
+   ],
+   "read_only": true
+  },
+  "read_journal": {
+   "open_world": false,
+   "params": [
+    "days",
+    "tag"
+   ],
+   "read_only": true
+  }
+ },
+ "lares-memory": {
+  "forget": {
+   "open_world": false,
+   "params": [
+    "memory_id"
+   ],
+   "read_only": false
+  },
+  "read_note": {
+   "open_world": false,
+   "params": [
+    "max_chars",
+    "path"
+   ],
+   "read_only": true
+  },
+  "read_wiki": {
+   "open_world": false,
+   "params": [
+    "topic"
+   ],
+   "read_only": true
+  },
+  "recall": {
+   "open_world": false,
+   "params": [
+    "limit",
+    "query",
+    "tag"
+   ],
+   "read_only": true
+  },
+  "recent_highlights": {
+   "open_world": false,
+   "params": [
+    "days",
+    "limit"
+   ],
+   "read_only": true
+  },
+  "remember": {
+   "open_world": false,
+   "params": [
+    "about",
+    "category",
+    "tags",
+    "text"
+   ],
+   "read_only": false
+  },
+  "search_by_meaning": {
+   "open_world": false,
+   "params": [
+    "limit",
+    "query",
+    "sources"
+   ],
+   "read_only": true
+  },
+  "search_highlights": {
+   "open_world": false,
+   "params": [
+    "book",
+    "limit",
+    "query"
+   ],
+   "read_only": true
+  },
+  "search_notes": {
+   "open_world": false,
+   "params": [
+    "folder",
+    "include_private",
+    "limit",
+    "query"
+   ],
+   "read_only": true
+  },
+  "search_past_chats": {
+   "open_world": false,
+   "params": [
+    "limit",
+    "query"
+   ],
+   "read_only": true
+  }
+ },
+ "lares-splitwise": {
+  "get_split_balances": {
+   "open_world": false,
+   "params": [],
+   "read_only": true
+  },
+  "list_split_friends": {
+   "open_world": false,
+   "params": [],
+   "read_only": true
+  },
+  "list_split_proposals": {
+   "open_world": false,
+   "params": [
+    "status"
+   ],
+   "read_only": true
+  },
+  "propose_split": {
+   "open_world": false,
+   "params": [
+    "description",
+    "friend",
+    "friend_share",
+    "mode",
+    "transaction_id"
+   ],
+   "read_only": false
+  }
+ }
+}

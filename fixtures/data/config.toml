@@ -1,0 +1,44 @@
+# Development config for the synthetic fixture. Secrets come from environment
+# variables (LARES_SECRET_*) here; the real setup uses the macOS Keychain.
+secret_backend = "env"
+
+[splitwise]
+# Fake Splitwise served by `lares dev fake-splitwise`.
+base_url = "http://127.0.0.1:8799/api/v3.0"
+mode = "api"   # the fixture talks to the fake Splitwise API; real setups default to "manual"
+
+[approval]
+port = 8710
+# owner_login = "you@example.com"   # set in production: required Tailscale-User-Login
+
+[policy]
+max_cost = "500.00"
+max_pushes_per_day = 5
+proposal_ttl_hours = 72
+
+[weather]
+fake = true   # offline synthetic weather; never set this in a real config
+
+[paperless]
+# Fake Paperless-ngx served by `lares dev fake-paperless` (port 8797).
+enabled = true
+base_url = "http://127.0.0.1:8797"
+
+[obsidian]
+# A synthetic vault inside the fixture folder.
+vault = "obsidian-vault"
+
+[chat]
+# Fake model served by `lares dev fake-ollama` (port 11435); chat on 8711, Today on 8710.
+ollama_url = "http://127.0.0.1:11435"
+url = "http://127.0.0.1:8711/"
+today_url = "http://127.0.0.1:8710"
+
+[readwise]
+# Fake Readwise served by `lares dev fake-readwise` (port 8796).
+enabled = true
+base_url = "http://127.0.0.1:8796"
+
+[privacy]
+# Point the Ollama check at a file inside the fixture, never at this machine's real Ollama settings.
+ollama_config = "ollama/server.json"

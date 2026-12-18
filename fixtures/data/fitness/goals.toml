@@ -1,0 +1,14 @@
+[[goal]]
+kind = "workouts_per_week"
+target = 4
+
+[[goal]]
+kind = "e1rm"
+exercise = "Bench Press (Barbell)"
+target_kg = 115
+deadline = 2027-06-30
+
+[[goal]]
+kind = "body_weight"
+target_kg = 76
+deadline = 2027-06-30

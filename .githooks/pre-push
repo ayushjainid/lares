@@ -1,0 +1,3 @@
+#!/bin/sh
+# Re-checks every file in every commit about to be pushed. See scripts/guard_sensitive.py.
+exec python3 "$(git rev-parse --show-toplevel)/scripts/guard_sensitive.py" --pre-push
